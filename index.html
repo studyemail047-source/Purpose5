@@ -1,0 +1,99 @@
+<!DOCTYPE html><html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(#ffd6e7,#ffeef5);
+text-align:center;
+overflow:hidden;
+}.page{ display:none; padding-top:80px; }
+
+.active{ display:block; }
+
+button{ padding:12px 25px; font-size:20px; margin:15px; border:none; border-radius:10px; cursor:pointer; }
+
+.yes{background:#ff4d6d;color:white;} .no{background:#ffb3c6;color:white;position:absolute;}
+
+img{ width:260px; border-radius:20px; margin-top:20px; }
+
+#final{ font-size:36px; font-weight:bold; color:red; margin-top:40px; }
+
+.heart{ position:absolute; font-size:26px; animation:float 5s linear infinite; }
+
+@keyframes float{ 0%{transform:translateY(100vh)} 100%{transform:translateY(-10vh)} } </style>
+
+</head><body><!-- PAGE 1 --><div class="page active" id="p1">
+<h1 style="color:#ff2e63">🧸 ❤️ 🍫</h1>
+<h2>Will you accept this teddy and chocolate?</h2><button class="yes" onclick="next(2)">Yes</button> <button class="no" id="noBtn">No</button>
+
+</div><!-- PAGE 2 --><div class="page" id="p2"><img src="herphoto.jpg"><h2 style="color:#ff2e63">
+You're so cute ❤️<br>
+I mean the dimple is just 😫<br>
+I just wanna poke it
+</h2><button class="yes" onclick="next(3)">Next</button>
+
+</div><!-- PAGE 3 --><div class="page" id="p3"><h2 style="color:#ff2e63">Will you be my GF? ❤️</h2><button class="yes" onclick="love()">Yes</button> <button class="no" onclick="beg()">No</button>
+
+<p id="beg" style="font-size:22px;color:#ff4d6d"></p><audio id="guitar" src="guitar.mp3"></audio>
+
+<div id="final"></div></div><script>
+
+function next(p){
+
+ document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'))
+ document.getElementById('p'+p).classList.add('active')
+
+}
+
+
+// moving NO button
+const noBtn=document.getElementById("noBtn")
+
+noBtn.addEventListener("mouseover",()=>{
+
+let x=Math.random()*window.innerWidth
+let y=Math.random()*window.innerHeight
+
+noBtn.style.left=x+"px"
+noBtn.style.top=y+"px"
+
+})
+
+
+function beg(){
+ document.getElementById("beg").innerHTML="Please 🥺"
+}
+
+
+function love(){
+
+ document.getElementById("guitar").play()
+
+ for(let i=0;i<60;i++){
+
+ let heart=document.createElement("div")
+
+ heart.className="heart"
+
+ if(Math.random()>0.5){
+ heart.innerHTML="❤️"
+ }else{
+ heart.innerHTML="💗"
+ }
+
+ heart.style.left=Math.random()*100+"vw"
+ heart.style.animationDuration=(3+Math.random()*3)+"s"
+
+ document.body.appendChild(heart)
+
+ }
+
+ document.getElementById("final").innerHTML="💌 I REALLY REALLY LIKE YOU ❤️"
+
+}
+
+</script></body>
+</html>
